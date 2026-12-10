@@ -11,14 +11,12 @@
             "id": "79704e2e82a96fa1",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "pdf",
               "state": {
-                "file": "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.md",
-                "mode": "source",
-                "source": false
+                "file": "BDD/SQL_MySQL/Exercice_MySQL_Jointures.pdf"
               },
-              "icon": "lucide-file",
-              "title": "Script_Oral_E5_Adam"
+              "icon": "lucide-file-text",
+              "title": "Exercice_MySQL_Jointures"
             }
           }
         ]
@@ -209,8 +207,9 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a0c40acb3d569247",
+  "active": "79704e2e82a96fa1",
   "lastOpenFiles": [
+    "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.md",
     "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.pdf",
     "Dev/C#/Vigenere/Fiche/Fiche_activite_Vigenere_AdamPlanque.pdf",
     "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.html",
@@ -219,11 +218,9 @@
     "BTS/8 - EPREUVE ORALE E5 - MODELE DE TABLEAU DE SYNTHESE ANNEXE VI-1 - BTS SIO 2026.xlsx",
     "BTS",
     "CEJM/Chap 6/Cas pratique chapitre 6.md",
-    "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.md",
     "Dev/C#/Vigenere/obj/Debug/net10.0/Vigenere.csproj.FileListAbsolute.txt",
     "Dev/C#/Vigenere/bin/Debug/net10.0/Vigenere.pdb",
     "Dev/C#/Vigenere/obj/Debug/net10.0/ref/Vigenere.dll",
-    "Dev/C#/Vigenere/bin/Debug/net10.0/Vigenere.dll",
     "file:/home/saumondeluxe/Desktop/dev/Crackme/writeup.md",
     "Sans titre.md",
     "img/Pasted Image 20261106114911_694.png",

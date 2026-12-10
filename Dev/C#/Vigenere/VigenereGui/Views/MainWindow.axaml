@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="VigenereGui.Views.MainWindow"
+        Title="Vigenère" Width="900" Height="860" MinWidth="700">
+  <DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Top" Spacing="8">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+        <TextBlock Grid.Row="0" VerticalAlignment="Center" Text="Texte" />
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="TexteBox" Text="attaque a l'aube" />
+        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Clé" />
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="CleBox" Text="limon" />
+      </Grid>
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <RadioButton x:Name="ChiffrerRadio" Content="Chiffrer" IsChecked="True" GroupName="mode" />
+        <RadioButton Content="Déchiffrer" GroupName="mode" x:Name="DechiffrerRadio" />
+        <TextBlock VerticalAlignment="Center" Text="Délai (ms)" Margin="16,0,0,0" />
+        <Slider x:Name="DelaiSlider" Minimum="50" Maximum="1500" Value="400" Width="200" />
+        <Button Content="Lancer" Click="OnLancer" />
+      </StackPanel>
+      <TextBlock x:Name="Erreur" Foreground="OrangeRed" />
+    </StackPanel>
+
+    <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="0,8,0,0">
+      <TextBlock x:Name="Ligne0" FontFamily="monospace" />
+      <TextBlock x:Name="Ligne1" FontFamily="monospace" />
+      <TextBlock x:Name="Ligne2" FontFamily="monospace" />
+      <TextBlock x:Name="Info" Margin="0,4,0,0" />
+      <TextBlock x:Name="Resultat" FontWeight="Bold" FontSize="16" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Viewbox Margin="0,8">
+      <UniformGrid x:Name="Table" Columns="27" Width="640" Height="640" />
+    </Viewbox>
+  </DockPanel>
+</Window>
