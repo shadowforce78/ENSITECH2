@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 
 namespace ClaseAbstraite
 {
@@ -15,7 +16,7 @@ namespace ClaseAbstraite
 
         public void AfficherRecapitulatif()
         {
-            Console.WriteLine($"Client : {Client} - Tarif : {CalculerTarif()} €");
+            Console.WriteLine($"Client : {Client} - Tarif : {CalculerTarif().ToString("C", CultureInfo.GetCultureInfo("fr-FR"))}");
         }
     }
 }

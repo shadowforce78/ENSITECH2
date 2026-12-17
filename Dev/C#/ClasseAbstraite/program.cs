@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 
 namespace ClaseAbstraite
 {
@@ -20,7 +21,7 @@ namespace ClaseAbstraite
                 i.AfficherRecapitulatif();
                 total += i.CalculerTarif();
             }
-            Console.WriteLine($"Total : {total} €");
+            Console.WriteLine($"Total : {total.ToString("C", CultureInfo.GetCultureInfo("fr-FR"))}");
         }
     }
 }
