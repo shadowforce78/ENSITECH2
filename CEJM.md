@@ -179,3 +179,38 @@ Partie 2
 Regle de droit
 	L'rticle 1240 du code ciivl enguage le responsabilité etre  contractuel et permet d'obteir des  dommages et interet 
 	Si la marque est dej adposé, cdiscount risque une action en contre façone
+
+
+
+
+# Correction DST 04/11
+
+## Problème de droit
+
+Dans quelle mesure l'enregistrement et l'exploitation d'un nom de domaine similaire à une marque déposée par un concurrent constituent-ils une contrefaçon de marque et un acte de concurrence déloyale engageant la responsabilité de son auteur ?
+
+## Règle de droit
+
+- **Article L713-2 du CPI** : est interdit l'usage d'un signe identique ou similaire à la marque, pour des produits ou des services identiques ou similaires, lorsqu'il crée un risque de confusion auprès du public.
+- **Article L716-1 du CPI** : toute atteinte portée aux droits du propriétaire d'une marque déposée constitue une contrefaçon.
+- **Arrêt de la cour d'appel** : l'utilisation d'une marque dans un nom de domaine, sans l'autorisation du titulaire, constitue une contrefaçon par imitation s'il existe un risque d'association ou de confusion pour le consommateur moyen.
+
+## Solution
+
+En l'espèce :
+
+- La société **BioTerra** est titulaire des droits exclusifs sur la marque « BioTerra », valablement déposée à l'INPI pour des produits cosmétiques.
+- La société **CosmoClean** a intégré la marque « BioTerra » dans le nom de domaine `www.bioterra-cosmetique.fr`, sans accord préalable.
+- Les produits vendus (cosmétiques) sont identiques et le nom de domaine réservé est fortement similaire. Cela crée sciemment un risque de confusion : l'internaute peut penser naviguer sur le site officiel de BioTerra.
+
+## Conclusion
+
+Par son action en contrefaçon, **BioTerra** pourra obtenir :
+
+- l'interdiction d'utiliser le nom de domaine litigieux, sous astreinte ;
+- le transfert ou la radiation du nom de domaine.
+
+La société **CosmoClean** pourra aussi être condamnée à verser des dommages et intérêts.
+
+
+hausse des emplois (1%) sur les CDD en détriments des CDI, baisses des offres (-8%) sur HelloWork, l'interim indicateur avancé (le nombre de recutements baisse) les entreprises demande moins, les societé exportatrice souffre des taxes de trump et baisse du dollars, diminution des aides publiques 75k contrat d'apprentissage en moins, instabilité politque, 4 PME sur 10 gele les recrutements a cause des instabilité politique, 46% des baisses du a l'ia, 12% des salairé informé, 

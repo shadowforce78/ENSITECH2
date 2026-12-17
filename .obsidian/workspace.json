@@ -13,10 +13,10 @@
             "state": {
               "type": "pdf",
               "state": {
-                "file": "BDD/SQL_MySQL/Exercice_MySQL_Jointures.pdf"
+                "file": "Dev/C#/ClasseAbstraite/BTS_SIO_SLAM_Exercices_Classes_Abstraites_CSharp.pdf"
               },
               "icon": "lucide-file-text",
-              "title": "Exercice_MySQL_Jointures"
+              "title": "BTS_SIO_SLAM_Exercices_Classes_Abstraites_CSharp"
             }
           }
         ]
@@ -78,7 +78,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "right": {
     "id": "c3be12d8ec8355da",
@@ -192,7 +193,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 300,
+    "collapsed": true
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -209,23 +211,26 @@
   },
   "active": "79704e2e82a96fa1",
   "lastOpenFiles": [
+    "Dev/C#/ClasseAbstraite/InterventionSousContrat.cs",
+    "Dev/C#/ClasseAbstraite/Intervention.cs",
+    "Dev/C#/ClasseAbstraite/InterventionSurSite.cs",
+    "Dev/C#/ClasseAbstraite/InterventionDistance.cs",
+    "Dev/C#/ClasseAbstraite/program.cs",
+    "Dev.md",
+    "Dev/C#/BTS_SIO_SLAM_Exercices_Classes_Abstraites_CSharp.pdf",
+    "Dev/C#/ClasseAbstraite/Classes abstraites.pdf",
+    "Dev/C#/ClasseAbstraite/BTS_SIO_SLAM_Exercices_Classes_Abstraites_CSharp.pdf",
+    "Dev/C#/ClasseAbstraite",
+    "Dev/C#/BTS_SIO_SLAM_Exercices_Classes_Abstraites_CSharp.pdf.opdownload",
+    "Dev/C#/Classes abstraites.pdf",
+    "CEJM.md",
+    "BDD.md",
+    "Excalidraw/Drawing 2026-09-24 12.48.14.excalidraw.md",
     "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.md",
-    "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.pdf",
-    "Dev/C#/Vigenere/Fiche/Fiche_activite_Vigenere_AdamPlanque.pdf",
-    "Dev/C#/Vigenere/Fiche/Script_Oral_E5_Adam.html",
-    "BTS/tableau synthese.xlsx",
-    "BTS/tableau syntehse.xlsx",
-    "BTS/8 - EPREUVE ORALE E5 - MODELE DE TABLEAU DE SYNTHESE ANNEXE VI-1 - BTS SIO 2026.xlsx",
-    "BTS",
     "CEJM/Chap 6/Cas pratique chapitre 6.md",
-    "Dev/C#/Vigenere/obj/Debug/net10.0/Vigenere.csproj.FileListAbsolute.txt",
-    "Dev/C#/Vigenere/bin/Debug/net10.0/Vigenere.pdb",
-    "Dev/C#/Vigenere/obj/Debug/net10.0/ref/Vigenere.dll",
     "file:/home/saumondeluxe/Desktop/dev/Crackme/writeup.md",
     "Sans titre.md",
     "img/Pasted Image 20261106114911_694.png",
-    "BDD.md",
-    "CEJM.md",
     "Maths.md",
     "Maths/archi pas le corrigé.png",
     "Excalidraw/Drawing 2026-11-06 11.49.10.excalidraw.md",
@@ -251,8 +256,6 @@
     "DST SIO 1/BESOIN.excalidraw.md.md",
     "DST SIO 1/MCD.excalidraw.md",
     "Excalidraw/Drawing 2026-09-11 17.27.51.excalidraw.md",
-    "Cybersécurité.md",
-    "Excalidraw/Drawing 2026-10-01 11.48.17.excalidraw.md",
-    "Excalidraw/Drawing 2026-10-15 10.00.04.excalidraw.md"
+    "Cybersécurité.md"
   ]
 }

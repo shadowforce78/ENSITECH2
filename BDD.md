@@ -413,3 +413,123 @@ FROM produit;
 - `CREATE OR REPLACE VIEW` pour modifier ; `DROP VIEW` n'affecte pas les tables.
 - Vue avec `GROUP BY` / `SUM()` = lecture seule.
 - `LEFT JOIN` + `COUNT(col)` + `COALESCE` pour garder les groupes vides.
+
+
+---
+
+# TD MySQL – Les jointures SQL (ateliers)
+
+Jeu de données : `etudiant` (1 Alice, 2 Bilal, 3 Chloé, 4 Diego), `atelier` (10 MySQL, 20 C#, 30 Développement web), `inscription` : (1,10), (1,20), (2,10), (3,20).
+
+> Diego n'est inscrit à rien, l'atelier « Développement web » n'a aucun inscrit.
+
+## 1. INNER JOIN
+```sql
+SELECT e.prenom, a.intitule
+FROM inscription i
+INNER JOIN etudiant e ON e.id_etudiant = i.id_etudiant
+INNER JOIN atelier a ON a.id_atelier = i.id_atelier;
+```
+**Prévision : 4 lignes** (une par inscription), aucune colonne NULL (seules les lignes avec correspondance sont gardées).
+
+| prenom | intitule |
+|---|---|
+| Alice | MySQL |
+| Alice | C# |
+| Bilal | MySQL |
+| Chloé | C# |
+
+## 2. LEFT JOIN
+```sql
+SELECT e.prenom, a.intitule
+FROM etudiant e
+LEFT JOIN inscription i ON i.id_etudiant = e.id_etudiant
+LEFT JOIN atelier a ON a.id_atelier = i.id_atelier;
+```
+**Prévision : 5 lignes** (4 inscriptions + Diego). `intitule` peut être NULL (étudiant sans inscription).
+
+| prenom | intitule |
+|---|---|
+| Alice | MySQL |
+| Alice | C# |
+| Bilal | MySQL |
+| Chloé | C# |
+| Diego | NULL |
+
+## 3. RIGHT JOIN
+```sql
+SELECT a.intitule, i.id_etudiant
+FROM inscription i
+RIGHT JOIN atelier a ON a.id_atelier = i.id_atelier;
+```
+**Prévision : 5 lignes** (4 inscriptions + l'atelier sans inscrit). `id_etudiant` peut être NULL.
+
+| intitule | id_etudiant |
+|---|---|
+| MySQL | 1 |
+| MySQL | 2 |
+| C# | 1 |
+| C# | 3 |
+| Développement web | NULL |
+
+## 4. Réécriture avec LEFT JOIN
+```sql
+SELECT a.intitule, i.id_etudiant
+FROM atelier a
+LEFT JOIN inscription i ON i.id_atelier = a.id_atelier;
+```
+Mêmes 5 lignes (l'ordre peut varier sans `ORDER BY`). `A RIGHT JOIN B` ≡ `B LEFT JOIN A` : il suffit d'inverser les tables.
+
+## 5. LEFT JOIN et IS NULL (anti-jointure)
+```sql
+SELECT e.prenom
+FROM etudiant e
+LEFT JOIN inscription i ON i.id_etudiant = e.id_etudiant
+WHERE i.id_etudiant IS NULL;
+```
+Résultat : **Diego**.
+
+**Choix de la colonne** : `i.id_etudiant` (ou `i.id_atelier`) fait partie de la clé primaire de `inscription` donc `NOT NULL`. Si elle vaut NULL après le `LEFT JOIN`, c'est forcément qu'aucune ligne n'a été trouvée. Une colonne nullable donnerait des faux positifs.
+
+## Pourquoi Alice apparaît-elle deux fois (Q1 et Q2) ?
+Une ligne du résultat représente **une inscription** (un couple étudiant / atelier) et non un étudiant. Alice est inscrite à MySQL et à C# → 2 lignes. Une jointure produit une ligne par correspondance.
+
+## Bonus – Tous les étudiants et leur inscription à MySQL
+```sql
+-- Condition dans le ON : on garde tous les étudiants
+SELECT e.prenom, i.id_atelier
+FROM etudiant e
+LEFT JOIN inscription i
+  ON i.id_etudiant = e.id_etudiant AND i.id_atelier = 10;
+```
+| prenom | id_atelier |
+|---|---|
+| Alice | 10 |
+| Bilal | 10 |
+| Chloé | NULL |
+| Diego | NULL |
+
+```sql
+-- Condition dans le WHERE
+SELECT e.prenom, i.id_atelier
+FROM etudiant e
+LEFT JOIN inscription i ON i.id_etudiant = e.id_etudiant
+WHERE i.id_atelier = 10;
+```
+→ seulement **Alice** et **Bilal** (2 lignes).
+
+**Explication** : le `ON` décide *quelles lignes de droite sont rattachées* ; le `LEFT JOIN` conserve toujours les lignes de gauche sans correspondance (avec NULL). Le `WHERE` s'applique *après* la jointure : `NULL = 10` n'est pas vrai, donc les lignes complétées par NULL sont supprimées et le `LEFT JOIN` se comporte comme un `INNER JOIN`.
+
+**Ajout d'un étudiant inscrit uniquement à C#** :
+```sql
+INSERT INTO etudiant VALUES (5, 'Eve');
+INSERT INTO inscription VALUES (5, 20);
+```
+- Version **ON** : Eve apparaît `(Eve, NULL)` (la ligne (5,20) ne vérifie pas `id_atelier = 10`, donc pas de correspondance, mais l'étudiant est conservé).
+- Version **WHERE** : Eve n'apparaît pas (sa ligne a `id_atelier = 20`, rejetée par le filtre).
+
+## Récap express
+- `INNER JOIN` : uniquement les correspondances.
+- `LEFT JOIN` : toutes les lignes de gauche, NULL à droite s'il n'y a pas de correspondance. `RIGHT JOIN` = l'inverse ; on peut toujours le réécrire en `LEFT JOIN`.
+- Anti-jointure : `LEFT JOIN … WHERE colonne_NOT_NULL_de_droite IS NULL`.
+- Condition sur la table de droite d'un `LEFT JOIN` : dans le `ON` pour garder les lignes de gauche, dans le `WHERE` elle les élimine.

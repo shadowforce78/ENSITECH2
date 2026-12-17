@@ -102,3 +102,23 @@ Fin Fonction
 ```
 
 Exemple d'appel : `Demandeurs.nombre_elements()`
+
+
+---
+
+# Classes abstraites (C#)
+
+```csharp
+public abstract class Vehicle { public abstract void display(); }
+public class Car : Vehicle { public override void display() { Console.WriteLine("Ce vehicule est une voiture"); } }
+public class Train : Vehicle { public override void display() { Console.WriteLine("Ce vehicule est une Train"); } }
+```
+
+**TAF — Quel sera l'affichage dans la console ?**
+
+## Réponse
+
+```
+Ce vehicule est une voiture
+Ce vehicule est un Train
+```
