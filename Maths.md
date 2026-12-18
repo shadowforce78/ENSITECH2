@@ -620,3 +620,12 @@ Fonction nbCles()
 	    x ≡ 3 × 0 + 11 = 11 [26], et 11 correspond à L.
 	
 	Le mot décodé est IL.
+
+
+
+
+Reponse ex 3
+C
+B
+D
+C
